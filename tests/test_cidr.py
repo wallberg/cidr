@@ -133,6 +133,20 @@ def test_cidrset():
     assert s.size() == 2
 
 
+def test_cidrset_strings():
+    # Host bits are normalized before the adjacent ranges are merged.
+    s = CidrSet("192.0.2.1/25", "192.0.2.254/25")
+    assert list(s) == [Cidr("192.0.2.0/24")]
+
+    s = CidrSet(Cidr("192.0.2.0/24"), "198.51.100.1")
+    assert list(s) == [Cidr("192.0.2.0/24"), Cidr("198.51.100.1/32")]
+
+
+def test_cidrset_invalid_string():
+    with pytest.raises(ValueError, match="Invalid cidr bitmask"):
+        CidrSet("192.0.2.0/33")
+
+
 def test_cidrset_extend():
     s = CidrSet()
     s.extend([Cidr("0.0.0.0/32"), Cidr("255.255.255.255/32")])

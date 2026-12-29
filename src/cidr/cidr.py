@@ -70,10 +70,9 @@ class CidrSet:
     """Represent a set of CIDR ranges as a binary tree."""
 
     def __init__(self, *args):
-        # Start empty
+        """Initialize from Cidr objects, CIDR strings, or a mix of both."""
         self.root = None
-
-        self.extend(args)
+        self.extend(Cidr(arg) if isinstance(arg, str) else arg for arg in args)
 
     def extend(self, args):
         """Add several items at once."""

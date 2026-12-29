@@ -34,8 +34,8 @@ The CidrSet class represents a set of CIDR ranges and supports set-like operatio
 ```python
 from cidr import Cidr, CidrSet
 
-# Create a new CidrSet
-a = CidrSet(Cidr("0.0.0.0/1"))
+# Create a new CidrSet from strings, Cidr objects, or both
+a = CidrSet("0.0.0.0/1")
 assert len(a) == 1
 assert Cidr("0.0.0.1/32") in a
 assert Cidr("128.0.0.1/32") not in a
@@ -46,7 +46,7 @@ assert len(a) == 1
 assert str(list(a)[0]) == "0.0.0.0/0"
 
 # Remove from the set (expands to lower ranges)
-b = CidrSet(Cidr("0.0.0.0/2"), Cidr("255.255.255.255/2"))
+b = CidrSet("0.0.0.0/2", Cidr("255.255.255.255/2"))
 c = a - b
 assert [str(cidr) for cidr in c] == [
         "64.0.0.0/2",
